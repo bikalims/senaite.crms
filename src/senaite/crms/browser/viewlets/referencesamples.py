@@ -224,11 +224,16 @@ class ReferenceSampleAlerts(ReferenceSampleExpiryViewlet):
         return True
 
     @property
+    def laboratory(self):
+        """Laboratory record from SENAITE Setup."""
+        return api.get_senaite_setup().get("laboratory")
+
+    @property
     def email_sender_address(self):
         """Sender email is either the lab email or portal email "from" address
         """
-        lab = api.get_bika_setup().laboratory
-        lab_email = lab.getEmailAddress()
+        lab = self.laboratory
+        lab_email = lab.getEmailAddress() if lab is not None else None
         portal_email = api.get_registry_record("plone.email_from_address")
         return lab_email or portal_email or ""
 
