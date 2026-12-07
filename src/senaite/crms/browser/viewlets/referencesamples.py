@@ -153,7 +153,9 @@ class ReferenceSampleAlerts(ReferenceSampleExpiryViewlet):
         """Create emails log
         """
         timestamp = DateTime()
-        parent = api.get_setup().emails_logs
+        parent = api.get_bika_setup().get("emails_logs")
+        if parent is None:
+            parent = api.get_senaite_setup()["emails_logs"]
         new_record = self.make_sendlog_record(email_send_date=timestamp)
         api.create(parent, portal_type="EmailsLog", **new_record)
 
@@ -225,7 +227,7 @@ class ReferenceSampleAlerts(ReferenceSampleExpiryViewlet):
     def email_sender_address(self):
         """Sender email is either the lab email or portal email "from" address
         """
-        lab = api.get_setup().laboratory
+        lab = api.get_bika_setup().laboratory
         lab_email = lab.getEmailAddress()
         portal_email = api.get_registry_record("plone.email_from_address")
         return lab_email or portal_email or ""
@@ -237,7 +239,7 @@ class ReferenceSampleAlerts(ReferenceSampleExpiryViewlet):
 
         Return a dictionary with all info about expired reference sample
         """
-        setup = api.get_setup()
+        setup = api.get_bika_setup()
         expiring_warning = setup.Schema().getField('ExpiryWarning').get(setup)
         if not expiring_warning:
             return
