@@ -229,6 +229,12 @@ class ReferenceSampleAlerts(ReferenceSampleExpiryViewlet):
         return api.get_senaite_setup().get("laboratory")
 
     @property
+    def laboratory_name(self):
+        lab = self.laboratory
+        name = lab.getName() if lab is not None else None
+        return name or "SENAITE LIMS"
+
+    @property
     def email_sender_address(self):
         """Sender email is either the lab email or portal email "from" address
         """
